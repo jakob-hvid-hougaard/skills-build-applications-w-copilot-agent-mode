@@ -1,3 +1,12 @@
+## Environment
+
+Define `VITE_CODESPACE_NAME` in `.env.local` when running the frontend in GitHub Codespaces:
+
+```bash
+VITE_CODESPACE_NAME=your-codespace-name
+```
+
+Without this variable, the frontend safely uses `http://localhost:8000`.
 # React + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
