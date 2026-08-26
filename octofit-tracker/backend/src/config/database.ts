@@ -1,18 +1,12 @@
 import mongoose from 'mongoose';
 
-const connectionString = process.env.MONGODB_URI || 'mongodb://localhost:27017/octofit_db';
-const db = mongoose.connection;
+export const connectionString = process.env.MONGODB_URI || 'mongodb://localhost:27017/octofit_db';
 
-mongoose
-  .connect(connectionString)
-  .then(() => {
-    console.log('Connected to octofit_db');
-  })
-  .catch((error) => {
-    console.error('Error connecting to octofit_db:', error);
-    process.exit(1);
-  });
+export const db = mongoose.connection;
 
-db.on('error', console.error.bind(console, 'connection error:'));
+export async function connectDatabase(): Promise<void> {
+  await mongoose.connect(connectionString, { serverSelectionTimeoutMS: 2000 });
+  console.log('Connected to octofit_db');
+}
 
-export default db;
+db.on('error', (error) => console.error('MongoDB connection error:', error));
