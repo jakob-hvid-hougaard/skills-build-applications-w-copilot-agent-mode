@@ -4,7 +4,7 @@ import { fetchItems } from '../api.js'
 function Users() {
   const [users, setUsers] = useState([])
   const [error, setError] = useState('')
-  useEffect(() => { fetchItems('users').then(setUsers).catch((err) => setError(err.message)) }, [])
+  useEffect(() => { fetchItems('/api/users/').then(setUsers).catch((err) => setError(err.message)) }, [])
   return <Page eyebrow="Community" title="People" count={`${users.length} records`} error={error}><div className="people-grid">{users.map((user) => <article className="person-card" key={user._id}><span className="avatar">{user.displayName?.charAt(0) || '?'}</span><div><h2>{user.displayName}</h2><p>@{user.username}</p><small>{user.email}</small></div></article>)}</div></Page>
 }
 

@@ -5,7 +5,7 @@ import { Page } from './Users.jsx'
 function Activities() {
   const [activities, setActivities] = useState([])
   const [error, setError] = useState('')
-  useEffect(() => { fetchItems('activities').then(setActivities).catch((err) => setError(err.message)) }, [])
+  useEffect(() => { fetchItems('/api/activities/').then(setActivities).catch((err) => setError(err.message)) }, [])
   return <Page title="Activities" eyebrow="Movement log" count={`${activities.length} records`} error={error}><div className="table-wrap"><table><thead><tr><th>Activity</th><th>Duration</th><th>Points</th><th>Recorded</th></tr></thead><tbody>{activities.map((activity) => <tr key={activity._id}><td className="strong">{activity.type}</td><td>{activity.durationMinutes} min</td><td><span className="points">+{activity.points}</span></td><td>{activity.recordedAt ? new Date(activity.recordedAt).toLocaleDateString() : 'Today'}</td></tr>)}</tbody></table></div></Page>
 }
 export default Activities

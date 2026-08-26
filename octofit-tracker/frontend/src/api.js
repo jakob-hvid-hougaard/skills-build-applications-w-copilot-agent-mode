@@ -12,8 +12,8 @@ export function getItems(payload) {
   return []
 }
 
-export async function fetchItems(component) {
-  const response = await fetch(`${apiBaseUrl}/api/${component}/`)
-  if (!response.ok) throw new Error(`Unable to load ${component}`)
+export async function fetchItems(endpoint) {
+  const response = await fetch(`${apiBaseUrl}${endpoint}`)
+  if (!response.ok) throw new Error(`Unable to load ${endpoint}`)
   return getItems(await response.json())
 }
