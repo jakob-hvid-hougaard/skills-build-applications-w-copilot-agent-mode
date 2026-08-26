@@ -12,8 +12,9 @@ export function getItems(payload) {
   return []
 }
 
-export async function fetchItems(endpoint) {
-  const response = await fetch(`${apiBaseUrl}${endpoint}`)
+export async function fetchItems(endpoint, codespaceEndpoint = endpoint) {
+  const requestUrl = codespaceName ? codespaceEndpoint : `${apiBaseUrl}${endpoint}`
+  const response = await fetch(requestUrl)
   if (!response.ok) throw new Error(`Unable to load ${endpoint}`)
   return getItems(await response.json())
 }
